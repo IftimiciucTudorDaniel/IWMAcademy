@@ -1205,6 +1205,455 @@
   max-width: 620px;
 }
 
+/* 2027 New Year Offer: a one-time "Lifelong Membership", styled apart from
+   the recurring plans above (gold accent, like the Market Timing Lab) so it
+   reads as its own distinct, premium offer rather than another term option. */
+.rg-newyear-offer {
+  max-width: 910px;
+  margin: 0 auto 28px;
+  border: 1px solid var(--rg-gold);
+  background: linear-gradient(150deg, #3a3320, #1c1710);
+  padding: 32px 38px 38px;
+  border-radius: 14px;
+  box-shadow: var(--rg-shadow);
+}
+
+.rg-newyear-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rg-seats-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--rg-gold);
+  color: #241a06;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.rg-newyear-head p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #e2d8c2;
+  margin: 8px 0 0;
+  max-width: 620px;
+}
+
+/* Manual bank-transfer disclosure shown in place of a hosted checkout link
+   (new template/bankdetail.jpeg) — styled as an ivory "payment slip" to
+   stand apart from the dark membership card around it. */
+.rg-bank-details {
+  background: var(--rg-ivory);
+  color: #142d28;
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-top: 16px;
+}
+
+.rg-bank-details-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid rgba(20, 45, 40, 0.15);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.rg-bank-details-head .rg-eyebrow {
+  color: #4b7a63;
+}
+
+.rg-bank-details-head h4 {
+  font: 400 22px var(--rg-serif);
+  margin: 4px 0 0;
+  color: #142d28;
+}
+
+.rg-bank-currency {
+  background: #144331;
+  color: #f5f2e7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.rg-bank-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rg-bank-row {
+  border-bottom: 1px solid rgba(20, 45, 40, 0.12);
+  padding-bottom: 12px;
+}
+
+.rg-bank-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rg-bank-row-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.rg-bank-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a7d6e;
+  margin-bottom: 4px;
+}
+
+.rg-bank-value {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #142d28;
+  word-break: break-word;
+}
+
+.rg-bank-details .rg-fineprint {
+  color: #3f5a4f;
+}
+
+/* Free Discord join CTA, under the bank-transfer payment details. Styled in
+   Discord's own brand color so it reads as an unmistakably distinct, free
+   action against the ivory payment slip around it. */
+.rg-discord-cta-wrap {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(20, 45, 40, 0.12);
+}
+
+.rg-discord-cta-wrap .rg-discord-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  background: #5865f2;
+  color: #ffffff;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.rg-discord-cta:hover {
+  background: #4752c4;
+  transform: translateY(-1px);
+}
+
+.rg-bank-details .rg-discord-cta-wrap .rg-tiny {
+  color: #3f5a4f;
+}
+
+/* ---------- 2027 New Year Offer — landing banner ---------- */
+/* Ported from new template/Offer.html, adapted to reuse the site's own
+   serif stack (var(--rg-serif)) instead of embedding a base64 display font,
+   and scoped as .rg-ny-banner-* to avoid colliding with the Membership-page
+   offer card's .rg-newyear-* classes. Deliberately placed first in <main>
+   so it's visible on load without scrolling. */
+.rg-ny-banner {
+  --ny-green: #073a2f;
+  --ny-dark: #092d26;
+  --ny-cream: #f6f2e9;
+  --ny-sage: #b7d0c3;
+  --ny-muted: #50665d;
+  --ny-ink: #14332a;
+  position: relative;
+  overflow: hidden;
+  color: var(--ny-cream);
+  background:
+    repeating-radial-gradient(circle at 89% -12%, transparent 0 30px, rgba(97, 153, 129, 0.18) 30px 31px, transparent 31px 43px),
+    repeating-radial-gradient(circle at -13% 114%, transparent 0 28px, rgba(97, 153, 129, 0.14) 28px 29px, transparent 29px 42px),
+    linear-gradient(126deg, var(--ny-green), #08251e 78%);
+  padding: clamp(16px, 2.4vw, 36px);
+}
+
+.rg-ny-banner-frame {
+  max-width: 1440px;
+  margin-inline: auto;
+  border: 1px solid rgba(183, 208, 195, 0.32);
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 65px);
+}
+
+.rg-ny-banner-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 clamp(30px, 4vw, 58px);
+  flex-wrap: wrap;
+}
+
+.rg-ny-banner-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 9px;
+  background: #185a49;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+}
+
+.rg-ny-banner-brand-name {
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+}
+
+.rg-ny-banner-brand-full {
+  display: block;
+  color: var(--ny-sage);
+  font-size: 0.73rem;
+  margin-top: 3px;
+  letter-spacing: 0.05em;
+}
+
+.rg-ny-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+}
+
+.rg-ny-banner-kicker {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: #195044;
+  font-size: clamp(0.72rem, 1.1vw, 0.88rem);
+  letter-spacing: 0.045em;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.rg-ny-banner h1 {
+  font-family: var(--rg-serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.3vw, 5.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 24px 0 12px;
+  color: var(--ny-cream);
+  overflow-wrap: anywhere;
+}
+
+.rg-ny-banner-lead {
+  color: var(--ny-sage);
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.rg-ny-banner-urgency {
+  border-top: 1px solid rgba(183, 208, 195, 0.34);
+  padding-top: 20px;
+  margin-top: 28px;
+  color: var(--ny-cream);
+}
+
+.rg-ny-banner-urgency strong {
+  display: block;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+
+.rg-ny-banner-urgency p {
+  color: var(--ny-sage);
+  margin: 5px 0 0;
+}
+
+.rg-ny-banner-price {
+  color: var(--ny-ink);
+  background: var(--ny-cream);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  padding: clamp(24px, 3.6vw, 48px);
+  box-shadow: -7px 8px 0 var(--ny-dark), -8px 9px 0 rgba(183, 208, 195, 0.38);
+  text-align: left;
+}
+
+.rg-ny-banner-price-label {
+  color: var(--ny-green);
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.rg-ny-banner-regular {
+  font-size: clamp(0.92rem, 1.3vw, 1.1rem);
+  color: var(--ny-muted);
+  margin: 0;
+}
+
+.rg-ny-banner-regular s {
+  font-weight: 800;
+  padding-left: 6px;
+  white-space: nowrap;
+}
+
+.rg-ny-banner-amount {
+  font-family: var(--rg-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 6.5vw, 6.2rem);
+  color: var(--ny-green);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 4px 0 10px;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.rg-ny-banner-currency {
+  font-size: 0.8rem;
+  color: var(--ny-green);
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  margin: 0;
+}
+
+.rg-ny-banner-savings {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #cfd4c9;
+}
+
+.rg-ny-banner-savings strong {
+  display: block;
+  color: var(--ny-green);
+  font-size: clamp(1.35rem, 2.05vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.rg-ny-banner-savings p {
+  color: var(--ny-muted);
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+}
+
+.rg-ny-banner-price .rg-ny-banner-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 52px;
+  width: 100%;
+  margin-top: 28px;
+  padding: 13px 15px;
+  text-decoration: none;
+  color: #fff;
+  background: var(--ny-green);
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  transition: background 0.2s ease;
+  overflow-wrap: anywhere;
+}
+
+.rg-ny-banner-cta:hover {
+  background: #155d48;
+}
+
+.rg-ny-banner-cta:focus-visible {
+  outline: 3px solid #2b896e;
+  outline-offset: 4px;
+}
+
+.rg-ny-banner-no-renewal {
+  text-align: center;
+  color: var(--ny-muted);
+  font-size: 0.86rem;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 880px) {
+  .rg-ny-banner-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .rg-ny-banner h1 {
+    font-size: clamp(2.3rem, 7.5vw, 4rem);
+    margin-top: 19px;
+  }
+  .rg-ny-banner-price {
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+    justify-self: center;
+  }
+  .rg-ny-banner-amount {
+    font-size: clamp(3.2rem, 11vw, 6rem);
+  }
+  .rg-ny-banner-brand {
+    margin-bottom: 30px;
+  }
+  .rg-ny-banner-urgency {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .rg-ny-banner-frame {
+    padding: 15px;
+    border-radius: 14px;
+  }
+  .rg-ny-banner-price {
+    padding: 19px 15px;
+  }
+  .rg-ny-banner h1 {
+    font-size: 2.2rem;
+  }
+  .rg-ny-banner-amount {
+    font-size: 2.9rem;
+  }
+  .rg-ny-banner-brand-full {
+    font-size: 0.63rem;
+  }
+  .rg-ny-banner-cta {
+    padding-inline: 8px;
+  }
+  .rg-ny-banner-brand {
+    gap: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-ny-banner-cta {
+    transition: none;
+  }
+}
+
 .rg-swing-membership .rg-plan-overview {
   border-color: rgba(203, 189, 150, 0.35);
 }

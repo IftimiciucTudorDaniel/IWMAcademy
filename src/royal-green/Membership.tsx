@@ -11,6 +11,7 @@ import {
 } from "./data";
 import { useRoyalGreen } from "./context";
 import { SwingMembership } from "./SwingMembership";
+import { NewYearOffer } from "./NewYearOffer";
 
 // The 6-month term has been discontinued across every lab.
 const periods: Term[] = [1, 12];
@@ -37,6 +38,8 @@ export const Membership = () => {
                         this section.
                     </p>
                 </div>
+
+                <NewYearOffer />
 
                 <div className="rg-pricing-container">
                     <div className="rg-pricing-grid">

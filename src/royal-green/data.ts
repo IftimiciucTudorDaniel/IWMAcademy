@@ -257,6 +257,39 @@ export const deskPricing: Record<DeskKey, DeskPricing> = {
     },
 };
 
+// 2027 New Year Offer — a standalone one-time "Lifelong Membership" (see
+// new template/New year.pdf). Proposed scope is all five existing Learning
+// Labs, but the PDF explicitly requires IWM Academy's approval of the final
+// desk list, lifelong-access definition, transferability and refund terms
+// before launch — and no real checkout link exists for this price yet, so
+// `link` stays undefined rather than pointing anywhere. Never fabricate one.
+export const newYearOffer: { price: number; regularPrice: number; link?: string; seatsNote: string } = {
+    price: 8963,
+    regularPrice: 44000,
+    seatsNote: "Few seats only",
+};
+
+// Free Discord invite — payment confirmation and membership activation for
+// the manual bank-transfer flow above happen here until an automated
+// checkout exists.
+export const newYearOfferDiscordInvite = "https://discord.gg/yQm2TbmUd8";
+
+// Manual bank transfer details for the 2027 New Year Offer, collected
+// directly (new template/bankdetail.jpeg) since no hosted checkout link
+// exists yet for this one-time price. Real IWM Academy / Infinite World
+// Markets Ltd account — do not alter these values without the owner's
+// confirmation.
+export const newYearOfferBankDetails = {
+    bank: "Revolut Ltd",
+    recipient: "INFINITE WORLD MARKETS LTD",
+    iban: "GB60REVO00996968262730",
+    bic: "REVOGB21",
+    intermediaryBic: "CHASGB2L",
+    accountNumber: "10012689",
+    sortCode: "23-01-20",
+    currency: "USD (US Dollar)",
+};
+
 export const formatPrice = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export const periodSuffix: Record<Term, string> = {

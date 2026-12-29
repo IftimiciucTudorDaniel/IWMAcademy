@@ -1,6 +1,7 @@
 import "@/royal-green.css";
 import { RoyalGreenProvider } from "@/royal-green/context";
 import { Navbar } from "@/royal-green/Navbar";
+import { LifelongOfferBanner } from "@/royal-green/LifelongOfferBanner";
 import { Hero, Ribbon } from "@/royal-green/Hero";
 import { LearningLabs } from "@/royal-green/LearningLabs";
 import { CaseStudies } from "@/royal-green/CaseStudies";
@@ -21,6 +22,7 @@ export const App = () => {
                 </div>
                 <Navbar />
                 <main>
+                    <LifelongOfferBanner />
                     <Hero />
                     <Ribbon />
                     <LearningLabs />
